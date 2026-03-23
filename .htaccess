@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /PHAMTHANHLONG2280601786/
+
+# Nếu là file hoặc thư mục thật (như ảnh, css) thì truy cập trực tiếp
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Quan trọng: Chuyển mọi đường dẫn về index.php qua biến url
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
